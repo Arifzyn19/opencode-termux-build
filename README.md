@@ -29,11 +29,12 @@ The exact pins are maintained in [versions.json](./versions.json). They are base
 
 Open **Actions → opencode → Run workflow**. For the first build, select:
 
-- `channel`: `auto`
+- `channel`: `stable`
+- `version`: `2.5.1` (the current upstream stable pin)
 - `dry_run`: `false`
 - `draft`: `true` (recommended for the first validation)
 
-The workflow uses an ARM64 GitHub-hosted runner and creates a draft release for review. Do not promote a release until the artifact is installed and tested on a real Termux device.
+The first run should be pinned to the stable version above. The workflow uses an ARM64 GitHub-hosted runner and creates a draft release for review. The initial kit tracks the stable channel only; do not select `auto` until channel branches and the upstream watcher have been configured. Do not promote a release until the artifact is installed and tested on a real Termux device.
 
 ## Install (after a verified release)
 
