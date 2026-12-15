@@ -47,7 +47,7 @@ curl -fsSL https://raw.githubusercontent.com/Arifzyn19/opencode-termux-build/mai
 To install a specific published version:
 
 ```sh
-OPENCODE_VERSION=2.5.1 curl -fsSL https://raw.githubusercontent.com/Arifzyn19/opencode-termux-build/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Arifzyn19/opencode-termux-build/main/install.sh | OPENCODE_VERSION=2.5.1 bash
 ```
 
 Alternatively, download the `.deb` asset and install it with:
