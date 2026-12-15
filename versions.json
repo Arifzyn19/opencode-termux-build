@@ -1,0 +1,23 @@
+{
+  "$schema": "./versions.schema.json",
+  "opencode": "2.5.1",
+  "opentui": {
+    "core": "0.9.12",
+    "keymap": "0.9.12",
+    "solid": "0.9.12",
+    "react": "0.9.12",
+    "androidArm64Native": "0.9.12"
+  },
+  "bunTermux": {
+    "version": "1.4.5-patched",
+    "installUrl": "https://raw.githubusercontent.com/bd-loser/bun-termux/main/scripts/install.sh"
+  },
+  "bunPty": {
+    "version": "0.4.11",
+    "assetUrl": "https://github.com/bd-loser/bun-termux/releases/download/bun-pty-v0.4.11/librust_pty_arm64_bionic.so"
+  },
+  "ptyService": {
+    "version": "0.2.0",
+    "assetUrl": "https://github.com/bd-loser/bun-termux/releases/download/opencode-pty-v0.2.0/opencode-pty-android-aarch64"
+  }
+}
