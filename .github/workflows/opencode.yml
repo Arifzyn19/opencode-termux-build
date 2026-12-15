@@ -20,8 +20,8 @@ on:
       channel:
         description: "auto = scan all lines; or force one"
         type: choice
-        options: [auto, stable, v1, dev]
-        default: auto
+        options: [stable]
+        default: stable
       upstream_ref:
         description: "With channel!=auto: upstream branch/sha/tag to build (default: the channel's branch head)"
         required: false
@@ -448,15 +448,6 @@ jobs:
             dist/opencode_${RELEASE}_aarch64.deb \
             dist/opencode \
             dist/SHA256SUMS
-
-      - name: Chain package-repo sync
-        if: ${{ matrix.leg.draft != true && github.event.inputs.dry_run != 'true' }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -eu
-          gh workflow run termux-repo.yml --ref main
-          echo "dispatched termux-repo.yml (apt repo + pages channel index)"
 
       - name: Update rolling pin after build
         if: ${{ matrix.leg.channel != 'stable' && github.event.inputs.dry_run != 'true' }}
