@@ -38,14 +38,24 @@ The first run should be pinned to the stable version above. The workflow uses an
 
 ## Install (after a verified release)
 
-Once a release is published, download its `.deb` asset and install it in Termux:
+Once a release is published, the recommended installer downloads the ARM64 binary, verifies its SHA-256 checksum, and installs it into Termux:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Arifzyn19/opencode-termux-build/main/install.sh | bash
+```
+
+To install a specific published version:
+
+```sh
+OPENCODE_VERSION=2.5.1 curl -fsSL https://raw.githubusercontent.com/Arifzyn19/opencode-termux-build/main/install.sh | bash
+```
+
+Alternatively, download the `.deb` asset and install it with:
 
 ```sh
 pkg install ./opencode_<version>_aarch64.deb
 opencode --version
 ```
-
-Or download the standalone binary asset and place it in a directory on your Termux `PATH`, after verifying `SHA256SUMS`.
 
 ## Architecture
 
